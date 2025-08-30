@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/solarized.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 🧑‍💻 Taller Git
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📦 ¿Qué es Git?
+
+- Sistema de **control de versiones distribuido**  
+- Permite:  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="1" -->Historial completo del proyecto  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->Trabajar en paralelo (ramas)  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->Colaborar con múltiples desarrolladores  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->Volver atrás en cualquier momento
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## ⚙️ Instalación y Configuración
+
+```bash
+# Instalar en Ubuntu/Debian
+sudo apt install git
+# Instalar en Archlinux y derivados
+sudo pacman -S git
+# Fedora y derivados
+sudo dnf install git
+
+# Configuración inicial
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu@email.com"
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🧭 Actividad 1: Crear un Repositorio
+
+```bash
+mkdir proyecto-git
+cd proyecto-git
+git init
+```
+
+- Se crea la carpeta oculta `.git/`  
+- Git ahora rastrea los cambios
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📂 Seguimiento de Archivos
+
+```bash
+# Revisamos primero que hay
+git status
+
+# Crear archivo
+echo "Hola Git" > hola.txt
+
+# Ver estado
+git status
+
+# Añadir al área de staging
+git add hola.txt
+
+# Guardar en historial
+git commit -m "Primer commit"
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🔄 Estados de un archivo
+<img src="images/Pasted image 20250830092828.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🌲 Visualización de Ramas (Ejemplo)
+
+
+<div class="mermaid">
+gitGraph
+   commit id: "Inicial"
+   branch feature
+   commit id: "Cambio en feature"
+   checkout main
+   commit id: "Cambio en main"
+   merge feature
+
+</div>
+
+
+<div class="callout callout-color1">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-info-circle" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Info
+
+</div>
+</div>
+<div class="callout-content">
+
+Rama `feature` se fusiona en `main`.
+
+</div>
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🧭 Actividad 2: Clonar Repositorio Remoto
+
+```bash
+git clone https://github.com/usuario/proyecto.git
+cd proyecto
+```
+
+<div class="callout callout-color2">
+<div class="callout-title">
+<div class="callout-icon">
+
+<i class="fas fa-fire-alt" ></i>
+
+
+</div>
+<div class="callout-title-inner">
+
+Tip
+
+</div>
+</div>
+<div class="callout-content">
+
+`git clone` descarga **todo el historial**, no solo la última versión.
+
+</div>
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🌿 Manejo de Ramas
+
+- Crear rama nueva:  
+```bash
+git checkout -b login
+```
+
+- Cambiar entre ramas:  
+```bash
+git switch main
+```
+
+
+<div class="mermaid">
+gitGraph
+   commit id: "Inicial"
+   branch login
+   commit id: "Formulario"
+   commit id: "Validación"
+   checkout main
+   commit id: "README"
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🧭 Actividad 3: Trabajar con Ramas
+
+```bash
+git checkout -b experimento
+echo "Prueba experimental" >> hola.txt
+git add hola.txt
+git commit -m "Cambio en experimento"
+git switch main
+git merge experimento
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🔄 Merge vs Rebase
+
+- **Merge** → mantiene historia completa (ideal en equipos).  
+- **Rebase** → historia lineal (más limpia, pero reescribe).  
+
+### EJEMPLO MERGE
+
+<div class="mermaid">
+gitGraph
+   commit id: "A"
+   branch exp
+   commit id: "B"
+   commit id: "C"
+   checkout main
+   commit id: "D"
+   merge exp tag: "Merge"
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Ejemplo rebase
+<!--#### Antes del rebase-->
+
+
+<div class="mermaid">
+gitGraph
+   commit id: "A"
+   branch exp
+   commit id: "B"
+   commit id: "C"
+   checkout main
+   commit id: "D"
+
+</div>
+
+#### Después del rebase
+
+<div class="mermaid">
+gitGraph
+   commit id: "A"
+   commit id: "D"
+   branch exp
+   commit id: "B'"
+   commit id: "C'"
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## ⚔️ Conflictos
+
+Cuando dos ramas editan la misma línea:
+
+```txt
+<<<<<<< HEAD
+Versión en main
+=======
+Versión en rama feature
+>>>>>>> feature
+```
+
+Resolución:
+
+```bash
+git add archivo
+git commit
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🧭 Actividad 4: Simular Conflicto
+
+En `main`:  
+```bash
+echo "hello world" > README.md
+git add README.md
+git commit -m "A"
+git checkout -b rama1
+```
+
+En `rama1`:  
+```bash
+echo "Linea desde rama1" > conflicto.txt
+git add conflicto.txt
+git commit -m "B"
+```
+
+Merge en `main`:  
+```bash
+git switch main
+echo "Linea desde main" > conflicto.txt
+git add conflicto.txt
+git commit -m "C"
+git merge rama1
+```
+
+👉 Se genera el conflicto para resolver.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🌐 Conexión con Remoto
+
+```bash
+# Listar remotos
+git remote
+
+# añadir remoto y hacer operaciones
+git remote add origin https://github.com/usuario/proyecto.git
+git push -u origin main
+git push
+git pull
+
+# Se puede agregar multiples remotos
+git remote add upstream https://github.com/usuario/proyecto.git
+git push upstream main
+git pull upstream
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🗺 Estados de git
+<img src="images/Pasted image 20250830093748.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🍴 Forking y conexión de upstream
+<img src="images/20250829-13_14_41_825104852.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/Pasted image 20250829204652.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/Pasted image 20250829204758.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/20250830-09_50_09_566527683 2.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/Pasted image 20250830095142.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🥗 Merge request
+```bash
+git checkout -b testing   
+echo "una prueba" >> prueba.md
+git add prueba.md
+git commit -m "adding a test file"
+git push origin testing
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/Pasted image 20250830095701.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="images/Pasted image 20250830095718.webp" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🔀 Flujos de Trabajo: GitFlow
+
+
+<div class="mermaid">
+gitGraph
+   commit id:"Inicio"
+   branch develop
+   commit id:"Trabajo base"
+   branch feature/login
+   commit id:"Login hecho"
+   checkout develop
+   merge feature/login
+   branch release/1.0
+   commit id:"Preparando release"
+   checkout main
+   merge release/1.0 tag:"v1.0"
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🌱 Flujos de Trabajo: GitHub Flow
+
+
+<div class="mermaid">
+gitGraph
+   commit id:"Inicio"
+   branch feature/login
+   commit id:"Implementación login"
+   commit id:"Mejoras login"
+   checkout main
+   merge feature/login tag:"PR #1"
+   branch feature/profile
+   commit id:"Perfil inicial"
+   commit id:"Foto de perfil"
+   checkout main
+   merge feature/profile tag:"PR #2"
+
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📌 Prefijos más comunes p1
+- **feature/** (commit `feat:`) → Para nuevas funcionalidades.  
+  Ejemplo: rama `feature/login`, commit `feat: implementar login`.
+
+- **fix/** (commit `fix:`) → Corrección de errores o bugs.  
+  Ejemplo: rama `fix/login-bug`, commit `fix: corregir validación en login`.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📌 Prefijos más comunes p2
+
+- **chore/** (commit `chore:`) → Mantenimiento que no afecta al producto.  
+  Ejemplo: rama `chore/dependencies`, commit `chore: actualizar dependencias`.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📌 Prefijos más comunes p3
+
+- **Otros prefijos útiles (según convención del equipo):**  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="1" -->**docs/** (commit `docs:`) → cambios en documentación.  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="2" -->**test/** (commit `test:`) → añadir o corregir pruebas.  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="3" -->**refactor/** (commit `refactor:`) → reestructurar código sin cambiar lógica.  
+  - &shy;<!-- .element: class="fragment" data-fragment-index="4" -->**style/** (commit `style:`) → cambios de formato sin afectar funcionalidad.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🧭 Actividad 5: Colaboración
+
+1. Clonar repo compartido  
+2. Crear rama `feature/nombre`  
+3. Hacer commits  
+4. Subir rama con `git push`  
+5. Crear un **Pull Request**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 📊 Explorando Historial
+
+```bash
+git log --oneline --graph --all 
+git show <commit_id>
+git diff
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## 🛠️ Comandos Avanzados
+
+- **Deshacer cambios**  
+```bash
+git reset --hard
+```
+- **Revertir archivo no staged**
+```bash
+git restore {file}
+```
+- **Revertir un commit**  
+```bash
+git revert <commit_id>
+```
+
+- **Stash (guardar temporal)**  
+```bash
+git stash
+git stash pop
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## ✅ Resumen
+
+- `init`, `clone` → comenzar proyectos  
+- `add`, `commit` → guardar cambios  
+- `branch`, `switch`, `merge`, `rebase` → manejar ramas  
+- `push`, `pull` → colaborar en remoto  
+- `log`, `diff`, `show` → explorar historial  
+- GitFlow, GitHubFlow y PRs → flujos en equipo
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# 🙌 Fin del Taller
+</div></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+			]
+		},
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":960,"height":700,"margin":0.04,"controls":true,"progress":true,"slideNumber":false,"transition":"fade","transitionSpeed":"default","mermaid":{"themeVariables":{"fontSize":"24px","commitLabelFontSize":"16px"}}}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>
